@@ -768,8 +768,7 @@
 
   <script>
     /* ============================================================
-       1. 作品数据配置区（以后替换自己的照片和文字，只需改这里）
-       提示：把照片放进 images/ 文件夹，将 img 改为 'images/你的文件名.jpg'
+       1. 作品数据配置区（已直接改为根目录下的大写 .JPG）
        ============================================================ */
     const SERIES_META = {
       all: { label: "ALL // 全部", note: "按议题策展的视觉档案。点击任意画面可进入深黑暗房模式，查看新闻图说与拍摄参数。" },
@@ -787,7 +786,7 @@
         date: "2026.10",
         gear: "35mm · f/2.8 · ISO 200",
         caption: "城市更新片区拆除前夕的住宅外立面。绿色防护网与残留的岭南窗格形成时间断层，记录社区记忆消退前的最后一周。",
-        img: "" // 替换示例： "images/urban-01.jpg"
+        img: "photo1.JPG"
       },
       {
         code: "ARC-01-B",
@@ -797,7 +796,7 @@
         date: "2026.08",
         gear: "50mm · f/2.0 · ISO 800",
         caption: "现代交通基础设施下方自然生长出的非正式公共空间，下班人流与流动摊贩在冷暖光交界处完成日常交易。",
-        img: ""
+        img: "photo2.JPG"
       },
       {
         code: "ARC-02-A",
@@ -807,7 +806,7 @@
         date: "2025.11",
         gear: "24mm · f/4.0 · ISO 100",
         caption: "海岛渔村清晨退潮时刻，渔民在潮湿的礁石与防波堤之间整理渔网，低饱和度的海雾压缩了远景层次。",
-        img: ""
+        img: "photo3.JPG"
       },
       {
         code: "ARC-02-B",
@@ -817,7 +816,7 @@
         date: "2026.04",
         gear: "85mm · f/2.8 · ISO 400",
         caption: "清晨开赛前的逆光瞬间。长焦压缩草坪坡度与人物步伐，弱化背景杂物，突出竞技前的静默张力。",
-        img: ""
+        img: "photo4.JPG"
       },
       {
         code: "ARC-03-A",
@@ -827,7 +826,7 @@
         date: "2025.10",
         gear: "4K 24fps · 稳定器跟拍",
         caption: "第六届校地联合短视频竞赛二等奖作品静帧。独立完成前期采风、实地拍摄、收音降噪与剪映后期精剪。",
-        img: ""
+        img: "photo5.JPG"
       },
       {
         code: "ARC-03-B",
@@ -837,7 +836,7 @@
         date: "2026.07",
         gear: "28mm · 手持纪实",
         caption: "暑期游学期间拍摄的城市夜间观察短片切片，通过环境同期声与固定机位长镜头呈现多元社区的夜间节奏。",
-        img: ""
+        img: "photo6.JPG"
       }
     ];
 
@@ -899,7 +898,7 @@
           <rect x="44" y="44" width="12" height="12" fill="#E1251B"/>
           <text x="68" y="55" fill="${sub}" font-family="monospace" font-size="16" letter-spacing="2">${code}</text>
           <text x="44" y="315" fill="${fg}" font-family="sans-serif" font-size="30" font-weight="700">${title}</text>
-          <text x="44" y="352" fill="${sub}" font-family="monospace" font-size="14">REPLACE WITH YOUR PHOTO IN IMAGES/ FOLDER</text>
+          <text x="44" y="352" fill="${sub}" font-family="monospace" font-size="14">REPLACE WITH YOUR PHOTO IN ROOT FOLDER</text>
           <line x1="44" y1="530" x2="856" y2="530" stroke="#3A3A44" stroke-width="1"/>
           <text x="44" y="558" fill="${sub}" font-family="monospace" font-size="13">3:2 ARCHIVE FRAME // CLICK FOR DARKROOM VIEW</text>
         </svg>`;
