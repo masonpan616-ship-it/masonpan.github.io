@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE // 个人作品集</title>
+  <style>
+    :root {
+      --bg: #F6F6F3;
+      --surface: #FFFFFF;
+      --ink: #0E0E0E;
+      --muted: #5C5C58;
+      --line: #181818;
+      --line-soft: #D6D6D0;
+      --accent: #E1251B; /* 瑞士正红 */
+      --darkroom: rgba(9, 9, 11, 0.94);
+      --font-sans: "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* 顶部悬浮导航：5% 弥散磨砂玻璃点缀 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 246, 243, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 2px 0;
+    }
+
+    .nav a:hover { color: var(--accent); }
+
+    /* 页面主容器：瑞士网格边界 */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-main {
+      padding: 56px 36px 44px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 5.4vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-top: 14px;
+    }
+
+    .hero-title .red { color: var(--accent); }
+
+    .hero-desc {
+      max-width: 520px;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--line);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #101012;
+      color: #F2F2EE;
+      padding: 28px;
+    }
+
+    .hero-visual {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .hero-visual:hover img { transform: scale(1.03); }
+
+    .hero-side-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #A8A8AE;
+    }
+
+    /* 通用区块头 */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 26px 36px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+
+    /* 摄影系列筛选条 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    /* 系列导语栏 */
+    .series-note {
+      padding: 18px 36px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* 摄影作品网格 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .photo-card {
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .photo-card:nth-child(3n) { border-right: none; }
+    .photo-card:hover { background: var(--surface); }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #141416;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-frame img { transform: scale(1.03); }
+
+    .photo-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .photo-code { color: var(--accent); font-weight: 700; }
+
+    .photo-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .photo-caption {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 写作与设计索引目录（瑞士表格） */
+    .index-list {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 120px 1.8fr 180px 90px 110px;
+      align-items: center;
+      padding: 18px 36px;
+      border-bottom: 1px solid var(--line-soft);
+      gap: 16px;
+      transition: background 0.15s ease;
+    }
+
+    .index-row.index-header {
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-row:not(.index-header):hover {
+      background: var(--ink);
+      color: #FFF;
+      cursor: pointer;
+    }
+
+    .index-row:not(.index-header):hover .idx-muted { color: #B5B5BC; }
+    .index-row:not(.index-header):hover .idx-code { color: #FF5B52; }
+
+    .idx-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .idx-title { font-size: 15px; font-weight: 600; }
+    .idx-muted { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .idx-action {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    /* 关于我与简历下载 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .about-left {
+      padding: 36px;
+      border-right: 1px solid var(--line);
+    }
+
+    .about-right {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background: var(--surface);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .resume-box {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: var(--bg);
+    }
+
+    .resume-box h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .resume-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 20px 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 暗房看图弹窗（Lightbox） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--darkroom);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #F4F4F0;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .lightbox-panel {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #0D0D10;
+      max-height: 90vh;
+      overflow: hidden;
+    }
+
+    .lightbox-media {
+      background: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #FF4D43;
+    }
+
+    .lb-close {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 10px;
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .lb-close:hover { background: var(--accent); border-color: var(--accent); }
+
+    .lb-title { font-size: 22px; font-weight: 700; margin: 14px 0 10px; }
+    .lb-caption { font-size: 14px; color: #C9C9CE; line-height: 1.7; }
+
+    .lb-exif {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8E8E96;
+      display: grid;
+      gap: 6px;
+    }
+
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-nav button {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .lb-nav button:hover { background: #FFF; color: #000; }
+
+    /* 索引详情弹窗 */
+    .doc-panel {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 32px;
+    }
+
+    .doc-panel .lb-close {
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .doc-panel .lb-close:hover { color: #FFF; }
+
+    /* 手机端适配 */
+    @media (max-width: 960px) {
+      .hero, .about-grid, .lightbox-panel { grid-template-columns: 1fr; }
+      .hero-main, .about-left { border-right: none; border-bottom: 1px solid var(--line); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-card:nth-child(3n) { border-right: 1px solid var(--line-soft); }
+      .photo-card:nth-child(2n) { border-right: none; }
+      .index-row { grid-template-columns: 90px 1fr 70px; padding: 16px 20px; }
+      .index-row .hide-sm { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 16px; }
+      .nav { gap: 14px; font-size: 11px; }
+      .hero-main, .section-head, .about-left, .about-right { padding: 24px 18px; }
+      .series-note { padding: 14px 18px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .photo-card { border-right: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span>ARCHIVE // PORTFOLIO</span>
+    </a>
+    <nav class="nav">
+      <a href="#visual">01 影像</a>
+      <a href="#index">02 索引</a>
+      <a href="#about">03 履历</a>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 00 首屏封面 -->
+    <section class="hero">
+      <div class="hero-main">
+        <div>
+          <div class="meta-tag">MEDIA &amp; COMMUNICATION // VISUAL ARCHIVE 2024–2026</div>
+          <h1 class="hero-title">
+            影像纪实与<br>
+            传播<span class="red">档案库</span>
+          </h1>
+          <p class="hero-desc">
+            传媒与新闻方向在读，关注城市更新、地方人文与日常空间变迁。这里按议题归档我的摄影图片故事、原创短片、视觉设计与写作研究。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#visual" class="btn btn-primary">浏览影像档案 ↓</a>
+          <a href="#about" class="btn btn-outline">下载 PDF 简历</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-visual" id="heroPreview" title="点击进入暗房大图">
+          <img id="heroImg" alt="精选代表作品" />
+        </div>
+        <div class="hero-side-footer">
+          <div>
+            <div>FEATURED // ARC-01-A</div>
+            <div style="color:#FFF; margin-top:4px;">旧城立面与重构现场</div>
+          </div>
+          <div>CLICK TO INSPECT ↗</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 摄影系列画廊 -->
+    <section id="visual">
+      <div class="section-head">
+        <div>
+          <div class="section-code">SECTION 01 // PHOTO ESSAYS &amp; FILM</div>
+          <h2 class="section-title">影像与视觉叙事</h2>
+        </div>
+        <div class="filter-bar" id="filterBar"></div>
+      </div>
+
+      <div class="series-note">
+        <span id="seriesNoteText">按议题策展的视觉档案。点击任意画面可进入深黑暗房模式，查看新闻图说与拍摄参数。</span>
+        <span class="idx-muted" id="photoCount"></span>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- 02 写作与设计索引目录 -->
+    <section id="index">
+      <div class="section-head">
+        <div>
+          <div class="section-code">SECTION 02 // WRITING, DESIGN &amp; MEDIA INDEX</div>
+          <h2 class="section-title">写作、设计与项目索引</h2>
+        </div>
+        <div class="meta-tag">CLICK ANY ROW FOR DETAILS</div>
+      </div>
+
+      <div class="index-list" id="indexList">
+        <div class="index-row index-header">
+          <span>编号</span>
+          <span>项目 / 稿件名称</span>
+          <span class="hide-sm">类别</span>
+          <span>年份</span>
+          <span class="hide-sm" style="text-align:right;">操作</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 关于我与简历下载 -->
+    <section id="about" class="about-grid">
+      <div class="about-left">
+        <div class="section-code">SECTION 03 // BIO &amp; TIMELINE</div>
+        <h2 class="section-title" style="margin-bottom: 18px;">关于我</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:22px;">
+          专注新闻视觉叙事、新媒体内容策划与平面视觉表达。习惯在田野与城市行走中建立长期影像档案，也注重用编辑思维把文字、图像与传播策略结合。
+        </p>
+
+        <div class="timeline-item">
+          <span class="timeline-year">2026.06–07</span>
+          <div><strong>视觉传达设计暑期课程</strong> · 跨媒介视觉排版与品牌叙事训练</div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2026.05–08</span>
+          <div><strong>新媒体运营实习生</strong> · 负责账号内容策划、数据复盘与用户维护</div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <div><strong>校地联合短视频竞赛二等奖</strong> · 独立完成前期策划、拍摄与后期剪辑</div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">ONGOING</span>
+          <div><strong>校园社团宣传负责人</strong> · 统筹赛事摄影、主视觉海报与展览物料设计</div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="resume-box">
+          <div class="meta-tag" style="margin-bottom:8px;">CURRICULUM VITAE // PDF</div>
+          <h3>获取完整中文 / 英文简历</h3>
+          <p>将你的 PDF 简历命名为 <code>resume.pdf</code> 并放在与 <code>index.html</code> 同级文件夹下，点击下方按钮即可直接下载。</p>
+          <a href="./resume.pdf" download class="btn btn-primary">↓ 下载 PDF 简历 (RESUME.PDF)</a>
+        </div>
+
+        <div>
+          <div class="meta-tag" style="margin-bottom:12px;">DIRECT CONTACT</div>
+          <div class="contact-list">
+            <div>EMAIL: <button id="copyEmailBtn" style="text-decoration:underline;">your.name@example.com</button> <span id="copyHint" style="color:var(--accent); font-size:11px;"></span></div>
+            <div>BASE: ZHUHAI / GREATER BAY AREA</div>
+            <div>LINKS: <a href="#" style="text-decoration:underline;">Bilibili</a> / <a href="#" style="text-decoration:underline;">Xiaohongshu</a> / <a href="#" style="text-decoration:underline;">Instagram</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 PERSONAL ARCHIVE // BUILT WITH SWISS GRID</span>
+      <span>LAST UPDATED: 2026.12</span>
+    </footer>
+  </main>
+
+  <!-- 暗房看图弹窗 -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-panel">
+      <div class="lightbox-media">
+        <img id="lbImg" alt="作品大图" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <div class="lb-top">
+            <span id="lbCode"></span>
+            <button class="lb-close" id="lbClose">CLOSE [ESC]</button>
+          </div>
+          <h3 class="lb-title" id="lbTitle"></h3>
+          <p class="lb-caption" id="lbCaption"></p>
+          <div class="lb-exif" id="lbExif"></div>
+        </div>
+        <div class="lb-nav">
+          <button id="lbPrev">← 上一张</button>
+          <button id="lbNext">下一张 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写作/设计详情弹窗 -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true">
+    <div class="doc-panel">
+      <div class="lb-top" style="margin-bottom:16px;">
+        <span id="docCode" style="color:var(--accent);"></span>
+        <button class="lb-close" id="docClose">CLOSE [ESC]</button>
+      </div>
+      <h3 id="docTitle" style="font-size:22px; margin-bottom:10px;"></h3>
+      <div id="docMeta" class="meta-tag" style="margin-bottom:18px;"></div>
+      <p id="docSummary" style="font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:24px;"></p>
+      <a id="docLink" href="#" target="_blank" class="btn btn-primary">查看完整文稿 / 外链 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 作品数据配置区（以后替换自己的照片和文字，只需改这里）
+       提示：把照片放进 images/ 文件夹，将 img 改为 'images/你的文件名.jpg'
+       ============================================================ */
+    const SERIES_META = {
+      all: { label: "ALL // 全部", note: "按议题策展的视觉档案。点击任意画面可进入深黑暗房模式，查看新闻图说与拍摄参数。" },
+      urban: { label: "01 // 城市更新", note: "记录珠三角与日常街区在旧改、施工与新旧交替中的空间肌理与人居细节。" },
+      human: { label: "02 // 自然与人文", note: "凝视海岸、岛屿与普通人的生活切片，强调克制的现场感与光线情绪。" },
+      film: { label: "03 // 短片与影像", note: "原创纪录短片与活动影像静帧。完整成片建议上传 B 站或 YouTube 后在图说中附链接。" }
+    };
+
+    const PHOTOS = [
+      {
+        code: "ARC-01-A",
+        series: "urban",
+        title: "旧城立面与脚手架",
+        location: "珠海 · 老香洲",
+        date: "2026.10",
+        gear: "35mm · f/2.8 · ISO 200",
+        caption: "城市更新片区拆除前夕的住宅外立面。绿色防护网与残留的岭南窗格形成时间断层，记录社区记忆消退前的最后一周。",
+        img: "" // 替换示例： "images/urban-01.jpg"
+      },
+      {
+        code: "ARC-01-B",
+        series: "urban",
+        title: "高架桥下的黄昏市集",
+        location: "广州 · 荔湾",
+        date: "2026.08",
+        gear: "50mm · f/2.0 · ISO 800",
+        caption: "现代交通基础设施下方自然生长出的非正式公共空间，下班人流与流动摊贩在冷暖光交界处完成日常交易。",
+        img: ""
+      },
+      {
+        code: "ARC-02-A",
+        series: "human",
+        title: "退潮后的防波堤",
+        location: "珠海 · 担杆岛",
+        date: "2025.11",
+        gear: "24mm · f/4.0 · ISO 100",
+        caption: "海岛渔村清晨退潮时刻，渔民在潮湿的礁石与防波堤之间整理渔网，低饱和度的海雾压缩了远景层次。",
+        img: ""
+      },
+      {
+        code: "ARC-02-B",
+        series: "human",
+        title: "球场晨雾与剪影",
+        location: "校园赛事现场",
+        date: "2026.04",
+        gear: "85mm · f/2.8 · ISO 400",
+        caption: "清晨开赛前的逆光瞬间。长焦压缩草坪坡度与人物步伐，弱化背景杂物，突出竞技前的静默张力。",
+        img: ""
+      },
+      {
+        code: "ARC-03-A",
+        series: "film",
+        title: "《海岛回声》短片剧照",
+        location: "珠海 · 担杆镇",
+        date: "2025.10",
+        gear: "4K 24fps · 稳定器跟拍",
+        caption: "第六届校地联合短视频竞赛二等奖作品静帧。独立完成前期采风、实地拍摄、收音降噪与剪映后期精剪。",
+        img: ""
+      },
+      {
+        code: "ARC-03-B",
+        series: "film",
+        title: "夜间街区声音景观",
+        location: "新加坡 · 实景采风",
+        date: "2026.07",
+        gear: "28mm · 手持纪实",
+        caption: "暑期游学期间拍摄的城市夜间观察短片切片，通过环境同期声与固定机位长镜头呈现多元社区的夜间节奏。",
+        img: ""
+      }
+    ];
+
+    const INDEX_ITEMS = [
+      {
+        code: "WRT-01",
+        title: "城市微更新中的公共空间叙事与媒介呈现（课程研究论文）",
+        type: "ACADEMIC WRITING",
+        year: "2026",
+        role: "独立作者 · 英文论文",
+        summary: "以粤港澳大湾区典型旧改街区为田野样本，分析地方媒体与社交媒体视觉叙事如何塑造公众对“城市更新”的记忆与认同。可在此处附上 PDF 链接供招生官或编辑查阅。",
+        linkUrl: "#"
+      },
+      {
+        code: "DES-02",
+        title: "第三届高尔夫球邀请赛主视觉、文创周边与展览物料体系",
+        type: "VISUAL DESIGN",
+        year: "2026",
+        role: "宣传部负责人 · 视觉统筹",
+        summary: "主导赛事整体视觉识别系统，涵盖海报排版、赛场导视、纪念徽章与线下展板设计，并统筹赛前预热与赛后图文影像推送。",
+        linkUrl: "#"
+      },
+      {
+        code: "MED-03",
+        title: "金融机构新媒体矩阵内容运营与客户转化复盘",
+        type: "NEW MEDIA OPS",
+        year: "2026",
+        role: "新媒体运营实习生",
+        summary: "在 4 个月实习期间负责公众号与视频号日常内容排期、后台数据分析及存量客户维系，提炼出一套可复用的金融科普短图文结构。",
+        linkUrl: "#"
+      },
+      {
+        code: "DES-04",
+        title: "Visual Communication Design Summer Studio Project",
+        type: "DESIGN STUDIO",
+        year: "2026",
+        role: "暑校个人作品 · 新加坡",
+        summary: "围绕信息可视化与字体实验完成的视觉传达结课项目，探索瑞士网格系统在多语种出版物中的可读性边界。",
+        linkUrl: "#"
+      }
+    ];
+
+    /* ============================================================
+       2. 内置无网可用的高级占位图生成（填入真实照片路径后会自动替换）
+       ============================================================ */
+    function makePlaceholder(code, title, dark = false) {
+      const bg = dark ? "#141418" : "#1B1B1F";
+      const fg = "#F2F2EE";
+      const sub = "#9A9AA2";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="${bg}"/>
+          <g stroke="#2E2E36" stroke-width="1">
+            <line x1="300" y1="0" x2="300" y2="600"/>
+            <line x1="600" y1="0" x2="600" y2="600"/>
+            <line x1="0" y1="200" x2="900" y2="200"/>
+            <line x1="0" y1="400" x2="900" y2="400"/>
+          </g>
+          <rect x="44" y="44" width="12" height="12" fill="#E1251B"/>
+          <text x="68" y="55" fill="${sub}" font-family="monospace" font-size="16" letter-spacing="2">${code}</text>
+          <text x="44" y="315" fill="${fg}" font-family="sans-serif" font-size="30" font-weight="700">${title}</text>
+          <text x="44" y="352" fill="${sub}" font-family="monospace" font-size="14">REPLACE WITH YOUR PHOTO IN IMAGES/ FOLDER</text>
+          <line x1="44" y1="530" x2="856" y2="530" stroke="#3A3A44" stroke-width="1"/>
+          <text x="44" y="558" fill="${sub}" font-family="monospace" font-size="13">3:2 ARCHIVE FRAME // CLICK FOR DARKROOM VIEW</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function getImgSrc(item) {
+      return item.img && item.img.trim() !== "" ? item.img : makePlaceholder(item.code, item.title);
+    }
+
+    /* ============================================================
+       3. 渲染逻辑与暗房交互
+       ============================================================ */
+    let currentFilter = "all";
+    let filteredPhotos = [...PHOTOS];
+    let currentIndex = 0;
+
+    const filterBar = document.getElementById("filterBar");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const seriesNoteText = document.getElementById("seriesNoteText");
+    const photoCount = document.getElementById("photoCount");
+    const indexList = document.getElementById("indexList");
+
+    // 首屏代表图
+    const heroImg = document.getElementById("heroImg");
+    heroImg.src = getImgSrc(PHOTOS[0]);
+    document.getElementById("heroPreview").addEventListener("click", () => {
+      filteredPhotos = [...PHOTOS];
+      openLightbox(0);
+    });
+
+    // 渲染筛选按钮
+    function renderFilters() {
+      filterBar.innerHTML = "";
+      Object.entries(SERIES_META).forEach(([key, meta]) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (key === currentFilter ? " active" : "");
+        btn.textContent = meta.label;
+        btn.addEventListener("click", () => {
+          currentFilter = key;
+          renderFilters();
+          renderGallery();
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    // 渲染摄影网格
+    function renderGallery() {
+      filteredPhotos = currentFilter === "all"
+        ? [...PHOTOS]
+        : PHOTOS.filter(p => p.series === currentFilter);
+
+      seriesNoteText.textContent = SERIES_META[currentFilter].note;
+      photoCount.textContent = `COUNT: ${String(filteredPhotos.length).padStart(2, "0")} ITEMS`;
+
+      galleryGrid.innerHTML = "";
+      filteredPhotos.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="photo-frame">
+            <img src="${getImgSrc(item)}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="photo-meta">
+            <span class="photo-code">${item.code}</span>
+            <span>${item.location} · ${item.date}</span>
+          </div>
+          <h3 class="photo-title">${item.title}</h3>
+          <p class="photo-caption">${item.caption}</p>
+        `;
+        card.addEventListener("click", () => openLightbox(idx));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    // 渲染索引目录
+    function renderIndex() {
+      INDEX_ITEMS.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "index-row";
+        row.innerHTML = `
+          <span class="idx-code">${item.code}</span>
+          <span class="idx-title">${item.title}</span>
+          <span class="idx-muted hide-sm">${item.type}</span>
+          <span class="idx-muted">${item.year}</span>
+          <span class="idx-action hide-sm">VIEW ↗</span>
+        `;
+        row.addEventListener("click", () => openDocModal(item));
+        indexList.appendChild(row);
+      });
+    }
+
+    // 暗房弹窗控制
+    const lbModal = document.getElementById("lightboxModal");
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lbModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateLightbox() {
+      const item = filteredPhotos[currentIndex];
+      document.getElementById("lbImg").src = getImgSrc(item);
+      document.getElementById("lbCode").textContent = `${item.code} // ${currentIndex + 1} OF ${filteredPhotos.length}`;
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbCaption").textContent = item.caption;
+      document.getElementById("lbExif").innerHTML = `
+        <div>LOCATION: ${item.location}</div>
+        <div>DATE: ${item.date}</div>
+        <div>SPEC: ${item.gear}</div>
+      `;
+    }
+
+    function closeModals() {
+      lbModal.classList.remove("open");
+      docModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeModals);
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      updateLightbox();
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % filteredPhotos.length;
+      updateLightbox();
+    });
+
+    // 文档/项目弹窗控制
+    const docModal = document.getElementById("docModal");
+    function openDocModal(item) {
+      document.getElementById("docCode").textContent = `${item.code} // ${item.type}`;
+      document.getElementById("docTitle").textContent = item.title;
+      document.getElementById("docMeta").textContent = `${item.year} · ${item.role}`;
+      document.getElementById("docSummary").textContent = item.summary;
+      const link = document.getElementById("docLink");
+      link.href = item.linkUrl;
+      link.style.display = item.linkUrl === "#" ? "none" : "inline-flex";
+      docModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("docClose").addEventListener("click", closeModals);
+
+    [lbModal, docModal].forEach(modal => {
+      modal.addEventListener("click", e => {
+        if (e.target === modal) closeModals();
+      });
+    });
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModals();
+      if (!lbModal.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+
+    // 一键复制邮箱
+    document.getElementById("copyEmailBtn").addEventListener("click", function () {
+      navigator.clipboard?.writeText(this.textContent.trim());
+      document.getElementById("copyHint").textContent = "已复制";
+      setTimeout(() => { document.getElementById("copyHint").textContent = ""; }, 1800);
+    });
+
+    renderFilters();
+    renderGallery();
+    renderIndex();
+  </script>
+</body>
+</html>
